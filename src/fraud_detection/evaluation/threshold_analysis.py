@@ -26,7 +26,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DATA_PATH = (
     PROJECT_ROOT / "data" / "processed" / "transactions_cleaned.csv"
 )
-
+CHART_PATH = PROJECT_ROOT / "outputs" / "charts" / "threshold_analysis.png"
 
 def main():
     df = pd.read_csv(DATA_PATH)
@@ -124,6 +124,7 @@ def main():
     plt.xticks(thresholds)
     plt.legend()
     plt.grid(True)
+    plt.savefig(CHART_PATH, dpi=150)
     plt.tight_layout()
     plt.show()
 
