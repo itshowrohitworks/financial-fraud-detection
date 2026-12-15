@@ -14,7 +14,6 @@ if not settings.database_url:
     )
 
 
-# Create the SQLAlchemy database engine.
 engine = create_engine(
     settings.database_url,
     pool_pre_ping=True,
@@ -23,13 +22,20 @@ engine = create_engine(
     pool_recycle=1800,
 )
 
+
 @event.listens_for(engine, "connect")
-def configure_postgres_session(
+def configure_new_connection(dbapi_connection, connection_record):
+    with dbapi_connection.cursor() as cursor:
+        cursor.execute("SET DateStyle TO ISO, YMD")
+        cursor.execute("SET TIME ZONE 'UTC'")
+
+
+@event.listens_for(engine, "checkout")
+def configure_pooled_connection(
     dbapi_connection,
     connection_record,
+    connection_proxy,
 ):
-    """Set consistent PostgreSQL session date and timezone formats."""
-
     with dbapi_connection.cursor() as cursor:
         cursor.execute("SET DateStyle TO ISO, YMD")
         cursor.execute("SET TIME ZONE 'UTC'")
