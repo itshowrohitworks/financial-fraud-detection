@@ -1,8 +1,10 @@
 # API endpoints for fraud predictions:
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy.orm import Session
 
+from backend.app.core.database import get_db
 from backend.app.services.prediction_service import prediction_service
 
 
@@ -70,9 +72,11 @@ class BatchPredictionResponse(BaseModel):
 @router.post("/", response_model=PredictionResponse)
 def predict_transaction(
     transaction: TransactionRequest,
+    db: Session = Depends(get_db),
 ):
     result = prediction_service.predict_one(
-        transaction.model_dump()
+        transaction.model_dump(),
+        db=db,
     )
 
     return result
@@ -84,13 +88,17 @@ def predict_transaction(
 )
 def predict_batch(
     request: BatchPredictionRequest,
+    db: Session = Depends(get_db),
 ):
     transactions = [
         transaction.model_dump()
         for transaction in request.transactions
     ]
 
-    results = prediction_service.predict_batch(transactions)
+    results = prediction_service.predict_batch(
+        transactions,
+        db=db,
+    )
 
     return {
         "predictions": results,
