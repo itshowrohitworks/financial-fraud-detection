@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "fastapi[standard]>=0.168.1",
     "ipykernel>=7.4.0",
     "jupyterlab>=4.6.7",
     "matplotlib>=3.11.2",
@@ -12,6 +13,8 @@ dependencies = [
     "pandas>=3.1.2",
     "plotly>=7.2.0",
     "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
     "scikit-learn>=1.10.0",
