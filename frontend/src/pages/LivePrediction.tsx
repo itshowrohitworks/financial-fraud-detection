@@ -179,7 +179,6 @@ function LivePrediction() {
                     <input
                       type="number"
                       step="any"
-                      value={transaction[field] ?? 0}
                       onChange={(event) =>
                         updateField(field, event.target.value)
                       }

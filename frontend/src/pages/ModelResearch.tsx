@@ -8,7 +8,6 @@ import {
   FlaskConical,
   Gauge,
   GitCompareArrows,
-  ShieldAlert,
   Target,
   TrendingUp,
 } from "lucide-react";
